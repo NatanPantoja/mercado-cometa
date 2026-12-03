@@ -111,6 +111,86 @@ export const SaleService = {
     });
   },
 
+  // RESUMO DO CAIXA DO USUÁRIO
+  async getUserDailySummary(userId: string) {
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+
+    const endOfDay = new Date();
+    endOfDay.setHours(23, 59, 59, 999);
+
+    const sales = await prisma.sale.findMany({
+      where: {
+        userId: userId,
+        createdAt: { gte: startOfDay, lte: endOfDay },
+        status: "COMPLETED",
+      },
+    });
+
+    let totalCash = 0;
+    let totalCredit = 0;
+    let totalDebit = 0;
+    let totalPix = 0;
+
+    for (const sale of sales) {
+      const valor = Number(sale.total);
+      if (sale.paymentMethod === "CASH") totalCash += valor;
+      if (sale.paymentMethod === "CREDIT_CARD") totalCredit += valor;
+      if (sale.paymentMethod === "DEBIT_CARD") totalDebit += valor;
+      if (sale.paymentMethod === "PIX") totalPix += valor;
+    }
+
+    const totalGeneral = totalCash + totalCredit + totalDebit + totalPix;
+
+    return {
+      date: startOfDay,
+      totalSales: sales.length,
+      summary: {
+        totalCash: totalCash.toFixed(2),
+        totalCredit: totalCredit.toFixed(2),
+        totalDebit: totalDebit.toFixed(2),
+        totalPix: totalPix.toFixed(2),
+        totalGeneral: totalGeneral.toFixed(2),
+      },
+    };
+  },
+
+  // CANCELA A VENDA E RESTAURA O ESTOQUE
+  async cancelSale(saleId: string) {
+    const sale = await prisma.sale.findUnique({
+      where: { id: saleId },
+      include: { items: true },
+    });
+
+    if (!sale) throw new Error("Venda não encontrada.");
+    if (sale.status === "CANCELED")
+      throw new Error("Esta venda já foi cancelada.");
+
+    await prisma.$transaction(async (tx) => {
+      for (const item of sale.items) {
+        // Devolve ao lote
+        await tx.lot.update({
+          where: { id: item.lotId },
+          data: { quantity: { increment: item.quantity } },
+        });
+
+        // Devolve ao produto
+        await tx.product.update({
+          where: { id: item.variantId },
+          data: { stock: { increment: item.quantity } },
+        });
+      }
+
+      // Marca como cancelada
+      await tx.sale.update({
+        where: { id: saleId },
+        data: { status: "CANCELED" },
+      });
+    });
+
+    return { message: "Venda cancelada e estoque estornado com sucesso." };
+  },
+
   async findAll() {
     return prisma.sale.findMany({
       include: { user: { select: { name: true } }, items: true },

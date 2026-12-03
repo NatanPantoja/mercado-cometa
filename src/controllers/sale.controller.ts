@@ -34,12 +34,38 @@ export const SaleController = {
     }
   },
 
+  // PROCURA TODOD OS PRODUTOS
   async findAll(req: Request, res: Response) {
     try {
       const sales = await SaleService.findAll();
       return res.status(200).json(sales);
     } catch (error) {
       return res.status(500).json({ message: "Erro interno do servidor." });
+    }
+  },
+
+  // 👇 RESUMO DO CAIXA (FECHAMENTO)
+  async getMySummary(req: Request, res: Response) {
+    try {
+      const userId = req.user.id; // Pega o ID do usuário logado
+      const summary = await SaleService.getUserDailySummary(userId);
+      return res.status(200).json(summary);
+    } catch (error) {
+      return res.status(500).json({ message: "Erro ao gerar fechamento." });
+    }
+  },
+
+  //CALENAR A COMPRA
+  async cancel(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+      const result = await SaleService.cancelSale(id);
+      return res.status(200).json(result);
+    } catch (error) {
+      if (error instanceof Error) {
+        return res.status(400).json({ message: error.message });
+      }
+      return res.status(500).json({ message: "Erro interno." });
     }
   },
 };

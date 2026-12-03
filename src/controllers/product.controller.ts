@@ -51,14 +51,12 @@ export const ProductController = {
       // 2. Passar os DOIS argumentos agora
       await ProductService.delete(id, userId);
 
-      return res.status(204).send();
+      return res.status(204).json({ message: "Produto deletado com sucesso." });
     } catch (error) {
       // É boa prática tratar o erro
-      return res
-        .status(400)
-        .json({
-          error: error instanceof Error ? error.message : "Erro ao deletar",
-        });
+      return res.status(400).json({
+        error: error instanceof Error ? error.message : "Erro ao deletar",
+      });
     }
   },
 };
