@@ -1,0 +1,319 @@
+.pos-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #e0e5ec;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+/* --- HEADER --- */
+.pos-header {
+  background-color: #002b5c; /* Azul escuro */
+  color: white;
+  padding: 10px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+/* --- CORPO PRINCIPAL (3 Colunas) --- */
+.pos-body {
+  display: flex;
+  flex: 1;
+  padding: 10px;
+  gap: 10px;
+  overflow: hidden; /* Evita barra de rolagem na página toda */
+}
+
+/* COLUNA ESQUERDA: CUPOM (Maior agora) */
+.col-left {
+  flex: 1.2; /* Aumentei para ocupar mais espaço */
+  background-color: #fff9c4; /* Amarelo clarinho igual cupom fiscal */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.cupom-header {
+  background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 8px 8px 0 0;
+  text-align: center;
+}
+
+.cupom-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 5px;
+}
+
+.cupom-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.cupom-table th {
+  text-align: left;
+  border-bottom: 2px solid #333;
+  padding: 5px;
+}
+
+.cupom-table td {
+  border-bottom: 1px solid #ddd;
+  padding: 5px;
+}
+
+/* COLUNA CENTRAL: PRODUTO (Barcode menor) */
+.col-center {
+  flex: 1;
+  background-color: white;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.barcode-display {
+  width: 80%;
+  height: 80px; /* Diminui a altura conforme pedido */
+  background-color: #fff;
+  border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.barcode-bars {
+  font-family: "Libre Barcode 39", cursive; /* Se tivesse a fonte */
+  font-size: 40px;
+  letter-spacing: 2px;
+}
+
+.input-group {
+  width: 100%;
+}
+
+.input-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 18px;
+}
+
+.btn-inserir {
+  background: linear-gradient(to bottom, #2ecc71, #27ae60);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #219150;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.btn-inserir:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+/* COLUNA DIREITA: TOTAIS */
+.col-right {
+  flex: 0.8;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-box {
+  background: linear-gradient(to bottom, #e0f7fa, #b2ebf2);
+  border: 1px solid #4dd0e1;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  color: #006064;
+}
+
+.info-box.total {
+  background: linear-gradient(to bottom, #81d4fa, #4fc3f7);
+  color: #01579b;
+}
+
+.info-box.troco {
+  background: linear-gradient(to bottom, #b3e5fc, #81d4fa);
+}
+
+.big-total {
+  background-color: white;
+  color: #0000cc; /* Azul caneta */
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #ccc;
+  margin: 10px 0;
+}
+
+.btn-lancar {
+  background: linear-gradient(to bottom, #ff416c, #ff4b2b);
+  color: white;
+  border: none;
+  padding: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #c0392b;
+}
+
+/* --- FOOTER: AÇÕES --- */
+.pos-footer {
+  background-color: #cfd8dc;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  border-top: 1px solid #b0bec5;
+}
+
+.footer-btn {
+  background: linear-gradient(to bottom, #eceff1, #cfd8dc);
+  border: 1px solid #b0bec5;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  color: #37474f;
+  cursor: pointer;
+  min-width: 80px;
+  box-shadow: 0 2px 0 #90a4ae;
+}
+
+.footer-btn.active {
+  background: linear-gradient(to bottom, #ffd700, #ffca28);
+  border-color: #ffc107;
+  color: #3e2723;
+}
+
+.footer-btn.danger {
+  background: linear-gradient(to bottom, #ffcdd2, #ef9a9a);
+  color: #c62828;
+}
+
+/* --- MODAL DE PAGAMENTO --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85); /* Fundo bem escuro */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 500px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.payment-summary h1 {
+  color: #002b5c;
+  font-size: 40px;
+  margin: 10px 0;
+}
+
+.methods-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.methods-grid button {
+  padding: 15px;
+  border: 2px solid #ccc;
+  background: #f9f9f9;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.methods-grid button.selected {
+  border-color: #27ae60;
+  background-color: #e8f5e9;
+  color: #27ae60;
+}
+
+.payment-input-area input {
+  width: 100%;
+  font-size: 30px;
+  padding: 10px;
+  text-align: center;
+  border: 2px solid #002b5c;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.change-display {
+  font-size: 24px;
+  font-weight: bold;
+  color: #c0392b;
+  margin-bottom: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.confirm-btn {
+  background-color: #27ae60;
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background-color: #7f8c8d;
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+}
